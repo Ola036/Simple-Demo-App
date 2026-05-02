@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "CircleCI Demo App"
+version = "1.0.0"
+id = "artifacts/circleci-demo"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21304
+
+[services.development]
+run = "pnpm --filter @workspace/circleci-demo run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/circleci-demo", "run", "build" ]
+publicDir = "artifacts/circleci-demo/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21304"
+BASE_PATH = "/"
