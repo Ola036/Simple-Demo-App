@@ -3,33 +3,22 @@ version: 2.1
 jobs:
   test:
     docker:
-      # Use the official Playwright image — it has all browser dependencies pre-installed
-      - image: mcr.microsoft.com/playwright:v1.52.0-noble
+      - image: mcr.microsoft.com/playwright:v1.59.1-noble
 
     steps:
       - checkout
 
-      # Enable pnpm via corepack (built into Node)
       - run:
           name: Enable pnpm
           command: corepack enable && corepack prepare pnpm@latest --activate
 
-      # Install project dependencies
       - run:
           name: Install dependencies
           command: pnpm install
 
-      # Run the Playwright end-to-end test
-      # The test automatically starts the dev server, opens Chrome,
-      # clicks the button, and verifies the success message appears.
       - run:
           name: Run Playwright tests
           command: pnpm --filter @workspace/circleci-demo run test
-
-      # Save screenshots/videos on failure as build artifacts
-      - store_artifacts:
-          path: artifacts/circleci-demo/playwright-report
-          destination: playwright-report
 
 workflows:
   test-app:
