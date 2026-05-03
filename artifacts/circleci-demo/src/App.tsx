@@ -18,13 +18,13 @@ function App() {
       {/* Page title */}
       <h1>CircleCI Demo App</h1>
 
-      {/* Button that triggers the greeting */}
-      <button onClick={handleClick}>Click me</button>
+      {/* Button that triggers the success message */}
+      <button onClick={handleClick}>Click Me</button>
 
-      {/* Greeting text — only shown after the button is clicked */}
+      {/* Success message — only shown after the button is clicked */}
       {clicked && (
         <p className="greeting" data-testid="greeting">
-          Hello from CircleCI!
+          Button clicked successfully!
         </p>
       )}
     </div>

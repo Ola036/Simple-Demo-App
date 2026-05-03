@@ -55,8 +55,9 @@ export default defineConfig({
   },
   // Vitest configuration — runs tests with a simulated browser environment
   test: {
-    environment: "jsdom",        // Simulates a browser (DOM APIs available)
-    setupFiles: ["./src/test-setup.ts"], // Runs before each test file
-    globals: true,               // Makes describe/it/expect available without imports
+    environment: "jsdom",
+    setupFiles: ["./src/test-setup.ts"],
+    globals: true,
+    exclude: ["**/node_modules/**", "**/dist/**", "e2e/**"],
   },
 });

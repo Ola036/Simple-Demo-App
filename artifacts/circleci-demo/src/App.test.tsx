@@ -17,7 +17,7 @@ describe("CircleCI Demo App", () => {
   // Test 2: The button should be visible on load
   it("shows the Click me button", () => {
     render(<App />);
-    expect(screen.getByText("Click me")).toBeTruthy();
+    expect(screen.getByText("Click Me")).toBeTruthy();
   });
 
   // Test 3: The greeting should NOT be visible before clicking
@@ -26,16 +26,16 @@ describe("CircleCI Demo App", () => {
     expect(screen.queryByTestId("greeting")).toBeNull();
   });
 
-  // Test 4: After clicking the button, the greeting should appear
-  it("shows Hello from CircleCI! after clicking the button", async () => {
+  // Test 4: After clicking the button, the success message should appear
+  it("shows Button clicked successfully! after clicking the button", async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    // Click the "Click me" button
-    await user.click(screen.getByText("Click me"));
+    // Click the "Click Me" button
+    await user.click(screen.getByText("Click Me"));
 
-    // The greeting message should now be visible
+    // The success message should now be visible
     const greeting = screen.getByTestId("greeting");
-    expect(greeting.textContent).toBe("Hello from CircleCI!");
+    expect(greeting.textContent).toBe("Button clicked successfully!");
   });
 });
